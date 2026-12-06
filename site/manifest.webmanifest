@@ -1,0 +1,14 @@
+{
+  "name": "Top 5 Anaesthesia Journals Digest",
+  "short_name": "Anaes Digest",
+  "description": "Concise summaries of the latest issues of Anaesthesia, BJA, Anesthesiology, EJA and Anesthesia & Analgesia.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
