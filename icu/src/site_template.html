@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Critical care digest — December 2026</title>
+<meta name="description" content="The latest issues of five intensive care journals, plus critical care papers in NEJM and The Lancet, summarised.">
+<meta name="theme-color" content="#ffffff">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="ICU Digest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,500;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#ffffff; --wash:#f1f5fa; --ink:#13233a; --body:#33505a; --muted:#647c84; --line:#dde8ea;
+  --teal:#1d4f86; --amber:#d9483b;
+  --j-a:#1f6fb2; --j-b:#86408a; --j-n:#2f7d5b; --j-e:#b4651c; --j-g:#56688f; --j-x:#a3242b; --j-y:#0f7377;
+  --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;background:var(--paper);color:var(--body);font:17px/1.6 var(--font);font-feature-settings:"kern"}
+a{color:var(--teal)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+
+
+
+
+/* app shell: header stays put, content scrolls */
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;position:relative;z-index:5;box-shadow:0 1px 0 var(--line)}
+.scroller{position:relative;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-padding-top:14px}
+.compact .hero{padding-top:calc(env(safe-area-inset-top) + 10px)}
+.compact .hero .lede,.compact .hero .journals,.compact .hero .trace{display:none}
+.compact .hero .wrap{display:flex;align-items:center;gap:12px;padding-bottom:10px}
+.compact .brand{font-size:0;gap:0}
+.compact .brand img{width:30px;height:30px;border-radius:8px}
+.compact .hero h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}
+.compact .newissue.show+.hero{padding-top:10px}
+/* back to top */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:15;display:flex;align-items:center;gap:6px;font:inherit;font-size:.9rem;font-weight:700;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:11px 16px 11px 13px;min-height:44px;cursor:pointer;box-shadow:0 6px 18px rgba(18,49,59,.22);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.toast{bottom:calc(env(safe-area-inset-bottom) + 74px)}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
+@media print{body{height:auto;overflow:visible;display:block}.scroller{overflow:visible}.totop{display:none}}
+
+/* saved articles */
+.save{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.84rem;color:var(--muted);background:none;border:1px solid transparent;border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer}
+.save svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.save:hover{color:var(--ink);border-color:var(--line)}
+.save[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.save[aria-pressed="true"] svg{fill:var(--amber);stroke:var(--amber)}
+.f.saved-f{font-weight:700}
+.f.saved-f svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.f.saved-f[aria-pressed="true"] svg{fill:var(--amber);stroke:var(--amber)}
+#saved{display:none}
+body.show-saved #saved{display:block}
+body.show-saved main>section:not(#saved),body.show-saved .topics{display:none}
+.saved-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.saved-tools button{font:inherit;font-size:.9rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 14px;min-height:40px;cursor:pointer}
+.saved-tools button:hover{border-color:var(--ink)}
+.item .from{font-size:.84rem;color:var(--muted)}
+.saved-empty{color:var(--muted);margin:14px 0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
+/* new-issue banner */
+.newissue{display:none;background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 0 12px}
+.newissue.show{display:block}
+.newissue .wrap{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.newissue .pulse{flex:none;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 4px rgba(217,72,59,.25)}
+.newissue p{margin:0;flex:1;min-width:12em;font-size:.98rem}
+.newissue a{color:#fff;font-weight:700;text-underline-offset:3px}
+.newissue button{font:inherit;font-size:.9rem;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:5px 14px;cursor:pointer;min-height:36px}
+.newissue button:hover{border-color:#fff}
+.newissue.show+.hero{padding-top:28px}
+
+/* hero */
+.hero{background:var(--wash);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 28px) 0 0;overflow:hidden}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:700;font-size:1rem}
+.brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 1px 0 rgba(18,49,59,.08)}
+.hero h1{font-size:clamp(2.6rem,9vw,4.4rem);line-height:1;letter-spacing:-.02em;color:var(--ink);font-weight:800;margin:34px 0 12px}
+.hero .lede{font-size:1.15rem;color:var(--body);max-width:34em;margin:0 0 6px}
+.journals{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:.92rem;color:var(--muted)}
+.journals li{display:flex;align-items:center;gap:7px}
+.trace{display:block;width:100%;height:96px;margin-top:22px}
+.trace path{fill:none;stroke:var(--teal);stroke-width:3;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 6.5s cubic-bezier(.45,.05,.3,1) .2s forwards}
+.trace circle{fill:var(--amber);opacity:0;animation:pop .3s ease-out 6.6s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
+@media (prefers-reduced-motion:no-preference){.scroller{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:reduce){.trace path{animation:none;stroke-dashoffset:0}.trace circle{animation:none;opacity:1}}
+
+/* toolbar */
+.bar{background:#fff;border-bottom:1px solid var(--line)}
+.bar .wrap{padding-top:10px;padding-bottom:10px}
+.row{display:flex;gap:8px;align-items:center}
+.search{flex:1;position:relative}
+.search input{width:100%;font:inherit;font-size:1rem;color:var(--ink);background:var(--wash);border:1px solid var(--line);border-radius:10px;padding:9px 12px 9px 36px}
+.search input::placeholder{color:var(--muted)}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted)}
+#install{display:none;font:inherit;font-weight:700;font-size:.92rem;background:var(--ink);color:#fff;border:0;border-radius:10px;padding:9px 14px;cursor:pointer;white-space:nowrap}
+.filters,.topics{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:9px;padding-bottom:1px}
+.filters::-webkit-scrollbar,.topics::-webkit-scrollbar{display:none}
+.f{flex:none;display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:.9rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;cursor:pointer}
+.f i{width:9px;height:9px;border-radius:50%}
+.f[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.f[aria-pressed="true"] i{box-shadow:0 0 0 2px #fff}
+.topics a{flex:none;font-size:.88rem;color:var(--muted);text-decoration:none;padding:3px 2px;margin-right:10px;border-bottom:2px solid transparent}
+.topics a:hover,.topics a.on{color:var(--ink);border-bottom-color:var(--amber)}
+
+/* journal marks */
+.d-a,.j-a i{background:var(--j-a)} .d-b,.j-b i{background:var(--j-b)} .d-n,.j-n i{background:var(--j-n)} .d-e,.j-e i{background:var(--j-e)} .d-g,.j-g i{background:var(--j-g)} .d-x,.j-x i{background:var(--j-x)} .d-y,.j-y i{background:var(--j-y)}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:.55em}
+.j{display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;letter-spacing:.01em}
+.j i{width:8px;height:8px;border-radius:50%}
+.j-a{color:var(--j-a)} .j-b{color:var(--j-b)} .j-n{color:var(--j-n)} .j-e{color:var(--j-e)} .j-g{color:var(--j-g)} .j-x{color:var(--j-x)} .j-y{color:var(--j-y)}
+
+/* content */
+main{padding:8px 0 40px}
+h2{font-size:1.45rem;line-height:1.25;color:var(--ink);font-weight:800;letter-spacing:-.01em;margin:52px 0 6px}
+h2 .count{margin-left:8px;font-size:.9rem;font-weight:500;color:var(--muted)}
+.key{list-style:none;margin:16px 0 0;padding:0;border-left:3px solid var(--amber)}
+.key li{display:flex;gap:12px;padding:10px 0 10px 16px}
+.key li+li{border-top:1px solid var(--line)}
+.key strong{color:var(--ink)}
+.item{padding:22px 0;border-top:1px solid var(--line)}
+.topic h2+.item{border-top:0}
+.item header{margin-bottom:6px}
+.tags{display:flex;align-items:center;gap:10px}
+.kind{font-size:.84rem;color:var(--muted)}
+.kind::before{content:"";display:inline-block;width:1px;height:.9em;background:var(--line);margin-right:10px;vertical-align:-1px}
+.item h3{font-size:1.14rem;line-height:1.35;font-weight:700;margin:6px 0 4px}
+.item h3 a{color:var(--ink);text-decoration:none;background-image:linear-gradient(var(--line),var(--line));background-size:100% 2px;background-position:0 100%;background-repeat:no-repeat}
+.item h3 a:hover{background-image:linear-gradient(var(--amber),var(--amber))}
+.item .meta{margin:0;font-size:.9rem;color:var(--muted)}
+.item>p{margin:0;max-width:38em}
+.also{list-style:none;padding:0;margin:14px 0 0}
+.also li{padding:12px 0;border-top:1px solid var(--line);font-size:.97rem}
+.also li a{color:var(--ink)}
+.empty{display:none;margin:40px 0;color:var(--muted)}
+.hide{display:none!important}
+
+/* footer */
+footer{background:var(--wash);border-top:1px solid var(--line);padding:30px 0 calc(env(safe-area-inset-bottom) + 40px);font-size:.93rem;color:var(--muted)}
+footer h2{font-size:1.05rem;margin:0 0 8px}
+footer p{margin:0 0 10px;max-width:42em}
+footer ul{margin:0 0 18px;padding-left:18px}
+footer strong{color:var(--body)}
+
+@media (max-width:520px){
+  body{font-size:16px}
+  .wrap{padding:0 18px}
+  .hero h1{margin-top:26px}
+  .trace{height:70px}
+}
+@media print{.bar,.trace,#install{display:none}.item{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+<div class="newissue" id="newissue" role="status">
+  <div class="wrap">
+    <span class="pulse" aria-hidden="true"></span>
+    <p>The <strong id="newissue-month"></strong> digest is out. <a href="#key-findings" id="newissue-go">See the key findings</a></p>
+    <button type="button" id="newissue-close">Dismiss</button>
+  </div>
+</div>
+<div class="hero">
+  <div class="wrap">
+    <div class="brand"><img src="/logo.svg" alt="">Critical care digest</div>
+    <h1>December 2026</h1>
+  </div>
+  <svg class="trace" viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true">
+    <path pathLength="1" d="M0 70 H40 C44 70 46 18 60 14 C76 10 98 36 110 47 L115 51 C119 43 123 40 132 40 C160 40 220 66 290 70 C294 70 296 18 310 14 C326 10 348 36 360 47 L365 51 C369 43 373 40 382 40 C410 40 470 66 540 70 C544 70 546 18 560 14 C576 10 598 36 610 47 L615 51 C619 43 623 40 632 40 C660 40 720 66 790 70 C794 70 796 18 810 14 C826 10 848 36 860 47 L865 51 C869 43 873 40 882 40 C910 40 970 66 1040 70 H1060"/>
+    <circle cx="1060" cy="70" r="7"/>
+  </svg>
+</div>
+
+<nav class="bar" aria-label="Find articles">
+  <div class="wrap">
+    <div class="row">
+      <label class="search"><span class="hide">Search articles</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="Search titles, authors and findings" autocomplete="off">
+      </label>
+      <button id="install" type="button">Install app</button>
+    </div>
+    <div class="filters" role="group" aria-label="Filter articles"><button class="f main-f" id="mainBtn" type="button" aria-pressed="true">Main</button><button class="f saved-f" id="savedBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>Saved <span id="savedCount">0</span></button>{{FILTERS}}</div>
+    <div class="topics">{{TOPICS}}</div>
+  </div>
+</nav>
+</header>
+<div class="scroller" id="scroller">
+
+<main class="wrap">
+  <section id="saved" aria-live="polite">
+    <h2>Saved articles <span class="count" id="savedCount2">0</span></h2>
+    <p style="margin:0;color:var(--muted)">Saved on this device, and kept when new months are published.</p>
+    <div class="saved-tools"><button type="button" id="copySaved">Copy list with links</button><button type="button" id="clearSaved">Remove all</button></div>
+    <div id="savedList"></div>
+  </section>
+  <section id="key-findings">
+    <h2>Key findings this month</h2>
+    <ul class="key">{{TAKEAWAYS}}</ul>
+  </section>
+  {{SECTIONS}}
+  <section id="also">
+    <h2>Also in these issues</h2>
+    <p style="margin:0;color:var(--muted)">No abstract was available for these yet.</p>
+    <ul class="also">{{ALSO}}</ul>
+  </section>
+  <p class="empty" id="empty">No articles match. Clear the search or choose another journal.</p>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+<footer>
+  <div class="wrap">
+    <h2>About this digest</h2>
+    {{ABOUT}}
+    <h2>Not covered</h2>
+    <ul>{{NOTCOVERED}}</ul>
+    <p>Compiled 14 December 2026. Summaries are paraphrased from published abstracts and are not a substitute for reading the article.</p>
+  </div>
+</footer>
+</div>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>Top</button>
+
+<script>
+(function(){
+  const q=document.getElementById('q'), btns=[...document.querySelectorAll('.f[data-j]')], empty=document.getElementById('empty');
+  let journal=null;
+  function apply(){
+    const term=q.value.trim().toLowerCase(); let shown=0;
+    document.querySelectorAll('.item,.also li,.key li').forEach(el=>{
+      const okJ=!journal||el.dataset.j===journal, okQ=!term||el.textContent.toLowerCase().includes(term);
+      el.classList.toggle('hide',!(okJ&&okQ)); if(okJ&&okQ&&el.classList.contains('item'))shown++;
+    });
+    document.querySelectorAll('main section').forEach(s=>{
+      const rows=s.querySelectorAll('.item,.also li,.key li');
+      s.classList.toggle('hide',rows.length>0&&[...rows].every(r=>r.classList.contains('hide')));
+    });
+    empty.style.display=shown?'none':'block';
+  }
+  btns.forEach(b=>b.addEventListener('click',()=>{
+    journal=journal===b.dataset.j?null:b.dataset.j;
+    btns.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.j===journal))); apply();
+  }));
+  q.addEventListener('input',apply);
+  // highlight current topic
+  const links=[...document.querySelectorAll('.topics a')];
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{root:document.getElementById('scroller'),rootMargin:'0px 0px -75% 0px'});
+  document.querySelectorAll('.topic').forEach(s=>io.observe(s));
+  // saved articles (kept in this browser across months)
+  const SK='icu-digest-saved', issueName=document.querySelector('.hero h1').textContent.trim();
+  const load=()=>{try{return JSON.parse(localStorage.getItem(SK))||[]}catch(e){return[]}};
+  const store=l=>{try{localStorage.setItem(SK,JSON.stringify(l))}catch(e){}};
+  const toastEl=document.getElementById('toast'); let tt;
+  const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1800)};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const saveBtn=(on)=>`<button class="save" type="button" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save article'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg><span>${on?'Saved':'Save'}</span></button>`;
+  function fromArticle(a){
+    const t=a.querySelector('h3 a');
+    return {id:a.dataset.id,url:t.href,title:t.textContent,j:a.dataset.j,jn:a.dataset.jn,
+      kind:(a.querySelector('.kind')||{}).textContent||'',meta:(a.querySelector('.meta')||{}).textContent||'',
+      text:(a.querySelector(':scope>p')||{}).textContent||'',issue:issueName,at:Date.now()};
+  }
+  function setBtn(b,on){b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Remove from saved':'Save article');b.querySelector('span').textContent=on?'Saved':'Save'}
+  function renderSaved(){
+    const l=load(), ids=new Set(l.map(x=>x.id));
+    document.querySelectorAll('main .topic .item').forEach(a=>setBtn(a.querySelector('.save'),ids.has(a.dataset.id)));
+    document.getElementById('savedCount').textContent=l.length;
+    document.getElementById('savedCount2').textContent=l.length;
+    const box=document.getElementById('savedList');
+    box.innerHTML=l.length?l.slice().sort((a,b)=>b.at-a.at).map(x=>`<article class="item" data-j="${esc(x.j)}" data-id="${esc(x.id)}"><header><div class="tags"><span class="j j-${esc(x.j)}"><i></i>${esc(x.jn)}</span>${x.kind?`<span class="kind">${esc(x.kind)}</span>`:''}${saveBtn(true)}</div><h3><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></h3><p class="meta">${esc(x.meta)}</p><p class="from">From the ${esc(x.issue)} digest</p></header><p>${esc(x.text)}</p></article>`).join('')
+      :'<p class="saved-empty">Nothing saved yet. Tap Save on any article to keep it here.</p>';
+  }
+  function toggle(a,fromSaved){
+    let l=load(); const id=a.dataset.id, has=l.some(x=>x.id===id);
+    if(has){l=l.filter(x=>x.id!==id);toast('Removed from saved')}
+    else{l.push(fromArticle(a));toast('Saved')}
+    store(l); renderSaved();
+  }
+  document.addEventListener('click',e=>{const b=e.target.closest('.save');if(b)toggle(b.closest('.item'))});
+  const sb=document.getElementById('savedBtn');
+  sb.addEventListener('click',()=>{
+    const on=!document.body.classList.contains('show-saved');
+    document.body.classList.toggle('show-saved',on); sb.setAttribute('aria-pressed',String(on));
+    document.getElementById('scroller').scrollTop=0; syncMain();
+  });
+  document.getElementById('copySaved').addEventListener('click',async()=>{
+    const l=load(); if(!l.length){toast('Nothing to copy');return}
+    const txt=l.map(x=>`${x.title} (${x.jn}${x.meta?'; '+x.meta:''})\n${x.url}`).join('\n\n');
+    try{await navigator.clipboard.writeText(txt);toast('List copied')}catch(e){toast('Copy not available here')}
+  });
+  document.getElementById('clearSaved').addEventListener('click',()=>{
+    const b=document.getElementById('clearSaved');
+    if(b.dataset.confirm){store([]);renderSaved();toast('Saved list cleared');delete b.dataset.confirm;b.textContent='Remove all'}
+    else{b.dataset.confirm=1;b.textContent='Tap again to remove all';setTimeout(()=>{delete b.dataset.confirm;b.textContent='Remove all'},3000)}
+  });
+  renderSaved();
+  // shell: compact header, back to top, main view
+  const sc=document.getElementById('scroller'), tb=document.getElementById('totop'), mb=document.getElementById('mainBtn');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking=false;
+  sc.addEventListener('scroll',()=>{ if(ticking)return; ticking=true; requestAnimationFrame(()=>{
+    const y=sc.scrollTop;
+    if(y>90)document.body.classList.add('compact'); else if(y<8)document.body.classList.remove('compact');
+    tb.classList.toggle('on',y>700); ticking=false; }); },{passive:true});
+  tb.addEventListener('click',()=>sc.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  function syncMain(){ mb.setAttribute('aria-pressed',String(!document.body.classList.contains('show-saved')&&!journal&&!q.value)); }
+  mb.addEventListener('click',()=>{
+    document.body.classList.remove('show-saved'); sb.setAttribute('aria-pressed','false');
+    journal=null; btns.forEach(x=>x.setAttribute('aria-pressed','false')); q.value=''; apply();
+    sc.scrollTo({top:0,behavior:'auto'}); syncMain();
+  });
+  btns.forEach(b=>b.addEventListener('click',syncMain)); q.addEventListener('input',syncMain);
+  // topic links scroll inside the content area
+  links.forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href')); if(!el)return; e.preventDefault();
+    if(document.body.classList.contains('show-saved')) mb.click();
+    sc.scrollTo({top:el.offsetTop-8,behavior:reduce?'auto':'smooth'});}));
+  // new-issue banner: show once per new month to returning readers
+  try{
+    const issue=document.querySelector('.hero h1').textContent.trim(), key='icu-digest-last-issue';
+    const seen=localStorage.getItem(key), nb=document.getElementById('newissue');
+    if(seen&&seen!==issue){
+      document.getElementById('newissue-month').textContent=issue; nb.classList.add('show');
+      const done=()=>{nb.classList.remove('show');try{localStorage.setItem(key,issue)}catch(e){}};
+      document.getElementById('newissue-close').addEventListener('click',done);
+      document.getElementById('newissue-go').addEventListener('click',done);
+    } else { localStorage.setItem(key,issue); }
+  }catch(e){}
+  // install
+  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'));
+  let dp; const ib=document.getElementById('install');
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.style.display='inline-block'});
+  ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.style.display='none'});
+})();
+</script>
+</body>
+</html>
