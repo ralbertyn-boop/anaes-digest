@@ -41,8 +41,8 @@ for name,items in sections:
         mk=re.match(r'^(Editorial|Science letter|Guideline|Core topic|Research communication|Pro-con) — (.+)$',it['title'])
         if mk: kind,it['title']=mk.group(1),mk.group(2); it['title']=it['title'][0].upper()+it['title'][1:]
         kh=f'<span class="kind">{kind.lower() if kind!="Pro-con" else "pro–con debate"}</span>' if kind else ''
-        li+=(f'<article class="item" data-j="{J[it["tag"]][1]}">'
-             f'<header><div class="tags">{chip(it["tag"])}{kh}</div><h3><a href="{it["url"]}" target="_blank" rel="noopener">{inline(it["title"])}</a></h3>'
+        li+=(f'<article class="item" data-j="{J[it["tag"]][1]}" data-id="{html.escape(it["url"])}" data-jn="{html.escape(J[it["tag"]][0])}">'
+             f'<header><div class="tags">{chip(it["tag"])}{kh}<button class="save" type="button" aria-pressed="false" aria-label="Save article"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg><span>Save</span></button></div><h3><a href="{it["url"]}" target="_blank" rel="noopener">{inline(it["title"])}</a></h3>'
              f'<p class="meta">{meta}</p></header><p>{inline(it["text"])}</p></article>')
     secs_html+=f'<section id="{slug(name)}" class="topic"><h2>{html.escape(name)} <span class="count">{len(items)}</span></h2>{li}</section>'
 also_html=''.join(f'<li data-j="{J[m.group(1)][1]}">{chip(m.group(1))} {inline(m.group(2))}</li>' for m in re.finditer(r'- \*\*\[(A&A|ALN|EJA|BJA|A)\]\*\* (.+)',also))

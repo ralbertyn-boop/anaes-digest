@@ -33,6 +33,28 @@ a{color:var(--teal)}
 .wrap{max-width:760px;margin:0 auto;padding:0 22px}
 
 
+
+/* saved articles */
+.save{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.84rem;color:var(--muted);background:none;border:1px solid transparent;border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer}
+.save svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.save:hover{color:var(--ink);border-color:var(--line)}
+.save[aria-pressed="true"]{color:var(--ink);font-weight:700}
+.save[aria-pressed="true"] svg{fill:var(--amber);stroke:var(--amber)}
+.f.saved-f{font-weight:700}
+.f.saved-f svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+.f.saved-f[aria-pressed="true"] svg{fill:var(--amber);stroke:var(--amber)}
+#saved{display:none}
+body.show-saved #saved{display:block}
+body.show-saved main>section:not(#saved),body.show-saved .topics{display:none}
+.saved-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.saved-tools button{font:inherit;font-size:.9rem;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 14px;min-height:40px;cursor:pointer}
+.saved-tools button:hover{border-color:var(--ink)}
+.item .from{font-size:.84rem;color:var(--muted)}
+.saved-empty{color:var(--muted);margin:14px 0}
+.toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 20px);transform:translate(-50%,20px);background:var(--ink);color:#fff;border-radius:12px;padding:10px 16px;font-size:.92rem;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toast{transition:none}}
+
 /* new-issue banner */
 .newissue{display:none;background:var(--ink);color:#fff;padding:calc(env(safe-area-inset-top) + 12px) 0 12px}
 .newissue.show{display:block}
@@ -162,12 +184,18 @@ footer strong{color:var(--body)}
       </label>
       <button id="install" type="button">Install app</button>
     </div>
-    <div class="filters" role="group" aria-label="Filter by journal">{{FILTERS}}</div>
+    <div class="filters" role="group" aria-label="Filter articles"><button class="f saved-f" id="savedBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>Saved <span id="savedCount">0</span></button>{{FILTERS}}</div>
     <div class="topics">{{TOPICS}}</div>
   </div>
 </nav>
 
 <main class="wrap">
+  <section id="saved" aria-live="polite">
+    <h2>Saved articles <span class="count" id="savedCount2">0</span></h2>
+    <p style="margin:0;color:var(--muted)">Saved on this device, and kept when new months are published.</p>
+    <div class="saved-tools"><button type="button" id="copySaved">Copy list with links</button><button type="button" id="clearSaved">Remove all</button></div>
+    <div id="savedList"></div>
+  </section>
   <section id="key-findings">
     <h2>Key findings this month</h2>
     <ul class="key">{{TAKEAWAYS}}</ul>
@@ -181,6 +209,7 @@ footer strong{color:var(--body)}
   <p class="empty" id="empty">No articles match. Clear the search or choose another journal.</p>
 </main>
 
+<div class="toast" id="toast" role="status"></div>
 <footer>
   <div class="wrap">
     <h2>About this digest</h2>
@@ -216,6 +245,54 @@ footer strong{color:var(--body)}
   const links=[...document.querySelectorAll('.topics a')];
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-140px 0px -70% 0px'});
   document.querySelectorAll('.topic').forEach(s=>io.observe(s));
+  // saved articles (kept in this browser across months)
+  const SK='anaes-digest-saved', issueName=document.querySelector('.hero h1').textContent.trim();
+  const load=()=>{try{return JSON.parse(localStorage.getItem(SK))||[]}catch(e){return[]}};
+  const store=l=>{try{localStorage.setItem(SK,JSON.stringify(l))}catch(e){}};
+  const toastEl=document.getElementById('toast'); let tt;
+  const toast=m=>{toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),1800)};
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const saveBtn=(on)=>`<button class="save" type="button" aria-pressed="${on}" aria-label="${on?'Remove from saved':'Save article'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg><span>${on?'Saved':'Save'}</span></button>`;
+  function fromArticle(a){
+    const t=a.querySelector('h3 a');
+    return {id:a.dataset.id,url:t.href,title:t.textContent,j:a.dataset.j,jn:a.dataset.jn,
+      kind:(a.querySelector('.kind')||{}).textContent||'',meta:(a.querySelector('.meta')||{}).textContent||'',
+      text:(a.querySelector(':scope>p')||{}).textContent||'',issue:issueName,at:Date.now()};
+  }
+  function setBtn(b,on){b.setAttribute('aria-pressed',String(on));b.setAttribute('aria-label',on?'Remove from saved':'Save article');b.querySelector('span').textContent=on?'Saved':'Save'}
+  function renderSaved(){
+    const l=load(), ids=new Set(l.map(x=>x.id));
+    document.querySelectorAll('main .topic .item').forEach(a=>setBtn(a.querySelector('.save'),ids.has(a.dataset.id)));
+    document.getElementById('savedCount').textContent=l.length;
+    document.getElementById('savedCount2').textContent=l.length;
+    const box=document.getElementById('savedList');
+    box.innerHTML=l.length?l.slice().sort((a,b)=>b.at-a.at).map(x=>`<article class="item" data-j="${esc(x.j)}" data-id="${esc(x.id)}"><header><div class="tags"><span class="j j-${esc(x.j)}"><i></i>${esc(x.jn)}</span>${x.kind?`<span class="kind">${esc(x.kind)}</span>`:''}${saveBtn(true)}</div><h3><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a></h3><p class="meta">${esc(x.meta)}</p><p class="from">From the ${esc(x.issue)} digest</p></header><p>${esc(x.text)}</p></article>`).join('')
+      :'<p class="saved-empty">Nothing saved yet. Tap Save on any article to keep it here.</p>';
+  }
+  function toggle(a,fromSaved){
+    let l=load(); const id=a.dataset.id, has=l.some(x=>x.id===id);
+    if(has){l=l.filter(x=>x.id!==id);toast('Removed from saved')}
+    else{l.push(fromArticle(a));toast('Saved')}
+    store(l); renderSaved();
+  }
+  document.addEventListener('click',e=>{const b=e.target.closest('.save');if(b)toggle(b.closest('.item'))});
+  const sb=document.getElementById('savedBtn');
+  sb.addEventListener('click',()=>{
+    const on=!document.body.classList.contains('show-saved');
+    document.body.classList.toggle('show-saved',on); sb.setAttribute('aria-pressed',String(on));
+    if(on){document.getElementById('saved').scrollIntoView({block:'start'})}
+  });
+  document.getElementById('copySaved').addEventListener('click',async()=>{
+    const l=load(); if(!l.length){toast('Nothing to copy');return}
+    const txt=l.map(x=>`${x.title} (${x.jn}${x.meta?'; '+x.meta:''})\n${x.url}`).join('\n\n');
+    try{await navigator.clipboard.writeText(txt);toast('List copied')}catch(e){toast('Copy not available here')}
+  });
+  document.getElementById('clearSaved').addEventListener('click',()=>{
+    const b=document.getElementById('clearSaved');
+    if(b.dataset.confirm){store([]);renderSaved();toast('Saved list cleared');delete b.dataset.confirm;b.textContent='Remove all'}
+    else{b.dataset.confirm=1;b.textContent='Tap again to remove all';setTimeout(()=>{delete b.dataset.confirm;b.textContent='Remove all'},3000)}
+  });
+  renderSaved();
   // new-issue banner: show once per new month to returning readers
   try{
     const issue=document.querySelector('.hero h1').textContent.trim(), key='anaes-digest-last-issue';
