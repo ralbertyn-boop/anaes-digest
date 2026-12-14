@@ -26,13 +26,33 @@
   --font:"Atkinson Hyperlegible Next","Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-padding-top:128px;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;height:100%}
 body{margin:0;background:var(--paper);color:var(--body);font:17px/1.6 var(--font);font-feature-settings:"kern"}
 a{color:var(--teal)}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:4px}
 .wrap{max-width:760px;margin:0 auto;padding:0 22px}
 
 
+
+
+/* app shell: header stays put, content scrolls */
+body{height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.top{flex:none;position:relative;z-index:5;box-shadow:0 1px 0 var(--line)}
+.scroller{position:relative;flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;scroll-padding-top:14px}
+.compact .hero{padding-top:calc(env(safe-area-inset-top) + 10px)}
+.compact .hero .lede,.compact .hero .journals,.compact .hero .trace{display:none}
+.compact .hero .wrap{display:flex;align-items:center;gap:12px;padding-bottom:10px}
+.compact .brand{font-size:0;gap:0}
+.compact .brand img{width:30px;height:30px;border-radius:8px}
+.compact .hero h1{font-size:1.35rem;margin:0;letter-spacing:-.01em}
+.compact .newissue.show+.hero{padding-top:10px}
+/* back to top */
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:15;display:flex;align-items:center;gap:6px;font:inherit;font-size:.9rem;font-weight:700;color:#fff;background:var(--ink);border:0;border-radius:999px;padding:11px 16px 11px 13px;min-height:44px;cursor:pointer;box-shadow:0 6px 18px rgba(18,49,59,.22);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .2s,transform .2s}
+.totop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.toast{bottom:calc(env(safe-area-inset-bottom) + 74px)}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
+@media print{body{height:auto;overflow:visible;display:block}.scroller{overflow:visible}.totop{display:none}}
 
 /* saved articles */
 .save{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.84rem;color:var(--muted);background:none;border:1px solid transparent;border-radius:999px;padding:6px 10px;min-height:36px;cursor:pointer}
@@ -79,11 +99,11 @@ body.show-saved main>section:not(#saved),body.show-saved .topics{display:none}
 .trace circle{fill:var(--amber);opacity:0;animation:pop .3s ease-out 2.7s forwards}
 @keyframes draw{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1}}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media (prefers-reduced-motion:no-preference){.scroller{scroll-behavior:smooth}}
 @media (prefers-reduced-motion:reduce){.trace path{animation:none;stroke-dashoffset:0}.trace circle{animation:none;opacity:1}}
 
 /* toolbar */
-.bar{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{background:#fff;border-bottom:1px solid var(--line)}
 .bar .wrap{padding-top:10px;padding-bottom:10px}
 .row{display:flex;gap:8px;align-items:center}
 .search{flex:1;position:relative}
@@ -149,6 +169,7 @@ footer strong{color:var(--body)}
 </style>
 </head>
 <body>
+<header class="top" id="top">
 <div class="newissue" id="newissue" role="status">
   <div class="wrap">
     <span class="pulse" aria-hidden="true"></span>
@@ -184,10 +205,12 @@ footer strong{color:var(--body)}
       </label>
       <button id="install" type="button">Install app</button>
     </div>
-    <div class="filters" role="group" aria-label="Filter articles"><button class="f saved-f" id="savedBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>Saved <span id="savedCount">0</span></button><button class="f" data-j="a" aria-pressed="false"><i class="d-a"></i>Anaesthesia</button><button class="f" data-j="b" aria-pressed="false"><i class="d-b"></i>BJA</button><button class="f" data-j="n" aria-pressed="false"><i class="d-n"></i>Anesthesiology</button><button class="f" data-j="e" aria-pressed="false"><i class="d-e"></i>EJA</button><button class="f" data-j="g" aria-pressed="false"><i class="d-g"></i>Anesthesia &amp; Analgesia</button></div>
+    <div class="filters" role="group" aria-label="Filter articles"><button class="f main-f" id="mainBtn" type="button" aria-pressed="true">Main</button><button class="f saved-f" id="savedBtn" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2z"/></svg>Saved <span id="savedCount">0</span></button><button class="f" data-j="a" aria-pressed="false"><i class="d-a"></i>Anaesthesia</button><button class="f" data-j="b" aria-pressed="false"><i class="d-b"></i>BJA</button><button class="f" data-j="n" aria-pressed="false"><i class="d-n"></i>Anesthesiology</button><button class="f" data-j="e" aria-pressed="false"><i class="d-e"></i>EJA</button><button class="f" data-j="g" aria-pressed="false"><i class="d-g"></i>Anesthesia &amp; Analgesia</button></div>
     <div class="topics"><a href="#airway-and-neuromuscular-block">Airway and neuromuscular block</a><a href="#haemodynamics-and-intraoperative-hypotension">Haemodynamics and intraoperative hypotension</a><a href="#ventilation-and-lungs">Ventilation and lungs</a><a href="#pain-analgesia-and-regional-anaesthesia">Pain, analgesia and regional anaesthesia</a><a href="#perioperative-medicine-frailty-anaemia-prehabilitation-recovery">Perioperative medicine</a><a href="#delirium-and-neurocognition">Delirium and neurocognition</a><a href="#cardiac-surgery-and-monitoring">Cardiac surgery and monitoring</a><a href="#oncology-and-anaesthetic-technique">Oncology and anaesthetic technique</a><a href="#obstetrics">Obstetrics</a><a href="#paediatrics">Paediatrics</a><a href="#malignant-hyperthermia">Malignant hyperthermia</a><a href="#trauma-and-critical-care">Trauma and critical care</a><a href="#ai-and-digital-health">AI and digital health</a><a href="#sustainability-and-safety">Sustainability and safety</a><a href="#research-methods-and-publishing">Research methods and publishing</a><a href="#workforce-and-practice">Workforce and practice</a></div>
   </div>
 </nav>
+</header>
+<div class="scroller" id="scroller">
 
 <main class="wrap">
   <section id="saved" aria-live="polite">
@@ -219,10 +242,12 @@ footer strong{color:var(--body)}
     <p>Compiled 5 December 2026. Summaries are paraphrased from published abstracts and are not a substitute for reading the article.</p>
   </div>
 </footer>
+</div>
+<button class="totop" id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>Top</button>
 
 <script>
 (function(){
-  const q=document.getElementById('q'), btns=[...document.querySelectorAll('.f')], empty=document.getElementById('empty');
+  const q=document.getElementById('q'), btns=[...document.querySelectorAll('.f[data-j]')], empty=document.getElementById('empty');
   let journal=null;
   function apply(){
     const term=q.value.trim().toLowerCase(); let shown=0;
@@ -243,7 +268,7 @@ footer strong{color:var(--body)}
   q.addEventListener('input',apply);
   // highlight current topic
   const links=[...document.querySelectorAll('.topics a')];
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{rootMargin:'-140px 0px -70% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id));}}),{root:document.getElementById('scroller'),rootMargin:'0px 0px -75% 0px'});
   document.querySelectorAll('.topic').forEach(s=>io.observe(s));
   // saved articles (kept in this browser across months)
   const SK='anaes-digest-saved', issueName=document.querySelector('.hero h1').textContent.trim();
@@ -280,7 +305,7 @@ footer strong{color:var(--body)}
   sb.addEventListener('click',()=>{
     const on=!document.body.classList.contains('show-saved');
     document.body.classList.toggle('show-saved',on); sb.setAttribute('aria-pressed',String(on));
-    if(on){document.getElementById('saved').scrollIntoView({block:'start'})}
+    document.getElementById('scroller').scrollTop=0; syncMain();
   });
   document.getElementById('copySaved').addEventListener('click',async()=>{
     const l=load(); if(!l.length){toast('Nothing to copy');return}
@@ -293,6 +318,26 @@ footer strong{color:var(--body)}
     else{b.dataset.confirm=1;b.textContent='Tap again to remove all';setTimeout(()=>{delete b.dataset.confirm;b.textContent='Remove all'},3000)}
   });
   renderSaved();
+  // shell: compact header, back to top, main view
+  const sc=document.getElementById('scroller'), tb=document.getElementById('totop'), mb=document.getElementById('mainBtn');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ticking=false;
+  sc.addEventListener('scroll',()=>{ if(ticking)return; ticking=true; requestAnimationFrame(()=>{
+    const y=sc.scrollTop;
+    if(y>90)document.body.classList.add('compact'); else if(y<8)document.body.classList.remove('compact');
+    tb.classList.toggle('on',y>700); ticking=false; }); },{passive:true});
+  tb.addEventListener('click',()=>sc.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  function syncMain(){ mb.setAttribute('aria-pressed',String(!document.body.classList.contains('show-saved')&&!journal&&!q.value)); }
+  mb.addEventListener('click',()=>{
+    document.body.classList.remove('show-saved'); sb.setAttribute('aria-pressed','false');
+    journal=null; btns.forEach(x=>x.setAttribute('aria-pressed','false')); q.value=''; apply();
+    sc.scrollTo({top:0,behavior:'auto'}); syncMain();
+  });
+  btns.forEach(b=>b.addEventListener('click',syncMain)); q.addEventListener('input',syncMain);
+  // topic links scroll inside the content area
+  links.forEach(a=>a.addEventListener('click',e=>{const el=document.querySelector(a.getAttribute('href')); if(!el)return; e.preventDefault();
+    if(document.body.classList.contains('show-saved')) mb.click();
+    sc.scrollTo({top:el.offsetTop-8,behavior:reduce?'auto':'smooth'});}));
   // new-issue banner: show once per new month to returning readers
   try{
     const issue=document.querySelector('.hero h1').textContent.trim(), key='anaes-digest-last-issue';
