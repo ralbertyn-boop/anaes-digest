@@ -7,10 +7,10 @@
 <meta name="description" content="The latest issues of five intensive care journals, plus critical care papers in NEJM and The Lancet, summarised.">
 <meta name="theme-color" content="#ffffff">
 <meta name="robots" content="noindex">
-<link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/logo.svg" type="image/svg+xml">
-<link rel="icon" href="/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -179,7 +179,7 @@ footer strong{color:var(--body)}
 </div>
 <div class="hero">
   <div class="wrap">
-    <div class="brand"><img src="/logo.svg" alt="">Critical care digest</div>
+    <div class="brand"><img src="logo.svg" alt="">Critical care digest</div>
     <h1>December 2026</h1>
   </div>
   <svg class="trace" viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true">
@@ -342,7 +342,7 @@ footer strong{color:var(--body)}
     } else { localStorage.setItem(key,issue); }
   }catch(e){}
   // install
-  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'));
+  if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js'));
   let dp; const ib=document.getElementById('install');
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;ib.style.display='inline-block'});
   ib.addEventListener('click',async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.style.display='none'});

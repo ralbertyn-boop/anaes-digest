@@ -60,3 +60,9 @@ if not also_html.strip():  # ALSO_EMPTY: drop the empty 'Also in these issues' s
     out=_re.sub(r'\s*<section id="also">.*?</section>','',out,count=1,flags=_re.S)
 open('site/index.html','w').write(out)
 print(n_items,len(sections),len(takeaways))
+
+# MIRROR: also publish the app inside the main site at /icu/ (anaes-digest.netlify.app/icu/)
+import shutil, os
+dst=os.path.join('..','site','icu'); os.makedirs(dst,exist_ok=True)
+for f in os.listdir('site'): shutil.copy2(os.path.join('site',f),os.path.join(dst,f))
+print('mirrored to',dst)

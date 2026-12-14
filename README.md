@@ -12,6 +12,5 @@ https://anaes-digest.netlify.app
 
 A second app with the same design covering five intensive care journals (Intensive Care
 Medicine, AJRCCM, Critical Care Medicine, Critical Care, Annals of Intensive Care) plus
-critical care articles in NEJM and The Lancet. Netlify site `icu-digest` builds from base
-directory `icu` (publishes `icu/site`). Rebuild with:
-`cd icu && python3 src/build_site.py src/digest-YYYY-MM.md`
+critical care articles in NEJM and The Lancet. Published at https://anaes-digest.netlify.app/icu/ (the build mirrors `icu/site` into
+`site/icu`). Rebuild with: `cd icu && python3 src/build_site.py src/digest-YYYY-MM.md`
